@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hidrata">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Lembretes para beber a quantidade de água que seu corpo precisa, nas horas certas.">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-startup-image" href="icons/splash-1284x2778.png"
+        media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="stylesheet" href="styles.css">
+  <title>Hidrata</title>
+</head>
+<body>
+  <div id="app" hidden>
+    <main class="views">
+      <!-- HOJE -->
+      <section class="view active" id="view-hoje">
+        <header class="top">
+          <p class="eyebrow" id="today-date"></p>
+          <h1 id="greeting">Olá</h1>
+        </header>
+
+        <div class="install-hint card" id="install-hint" hidden>
+          <div>
+            <strong>Coloque na Tela de Início</strong>
+            <p>No Safari, toque em <svg class="ico-inline" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Compartilhar e depois em <b>Adicionar à Tela de Início</b>.</p>
+          </div>
+          <button class="icon-btn" id="install-close" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="tank-wrap">
+          <div class="tank" id="tank" role="img" aria-label="Progresso de hidratação">
+            <div class="water" id="water"></div>
+            <div class="tank-text">
+              <span class="pct" id="pct">0%</span>
+              <strong id="drank">0 ml</strong>
+              <small id="goal-of">de 0 ml</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card next" id="next-card"></div>
+
+        <h2 class="section-title">Registrar</h2>
+        <div class="quick" id="quick-add"></div>
+
+        <div class="card setup-reminders" id="setup-reminders" hidden>
+          <div>
+            <strong>Ative seus lembretes</strong>
+            <p>Receba um aviso no iPhone em cada horário de beber água.</p>
+          </div>
+          <button class="btn small" data-goto="agenda">Configurar</button>
+        </div>
+
+        <h2 class="section-title">Hoje</h2>
+        <div class="card list" id="today-log"></div>
+      </section>
+
+      <!-- AGENDA -->
+      <section class="view" id="view-agenda">
+        <header class="top">
+          <p class="eyebrow">Seu plano de hoje</p>
+          <h1>Agenda</h1>
+        </header>
+        <div class="card summary" id="agenda-summary"></div>
+        <div class="timeline" id="timeline"></div>
+
+        <h2 class="section-title">Lembretes no iPhone</h2>
+        <div class="card reminders">
+          <div class="rem-item">
+            <div class="rem-ico cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <div class="rem-body">
+              <strong>Alarmes no Calendário <span class="tag">recomendado</span></strong>
+              <p>Cria um evento diário para cada horário, com alerta. Funciona mesmo com o app fechado.</p>
+              <div class="row">
+                <button class="btn" id="btn-ics">Adicionar ao Calendário</button>
+                <button class="btn ghost" id="btn-ics-share">Compartilhar .ics</button>
+              </div>
+              <p class="hint" id="ics-hint">Se nada abrir, acesse este app pelo Safari (fora da Tela de Início) e toque no botão de lá. Ao mudar seus horários, apague os eventos antigos “Beber água” e adicione de novo.</p>
+            </div>
+          </div>
+          <div class="rem-item">
+            <div class="rem-ico bell"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="rem-body">
+              <strong>Avisos do app</strong>
+              <p>Notificação e alerta na tela quando chegar a hora, enquanto o app estiver aberto ou recém-usado.</p>
+              <label class="switch-row"><span>Ativar avisos</span><input type="checkbox" id="toggle-notify"><i class="switch"></i></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section class="view" id="view-historico">
+        <header class="top">
+          <p class="eyebrow">Sua evolução</p>
+          <h1>Histórico</h1>
+        </header>
+        <div class="stats" id="stats"></div>
+        <div class="card">
+          <div class="card-head"><strong>Últimos 7 dias</strong><small id="week-total"></small></div>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><strong>Últimas 4 semanas</strong><small>% da meta</small></div>
+          <div class="heat" id="heat"></div>
+          <div class="heat-legend"><span>0%</span><i style="--p:.1"></i><i style="--p:.4"></i><i style="--p:.7"></i><i style="--p:1"></i><span>100%</span></div>
+        </div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section class="view" id="view-ajustes">
+        <header class="top">
+          <p class="eyebrow">Personalize</p>
+          <h1>Ajustes</h1>
+        </header>
+        <div class="card goal-card" id="goal-breakdown"></div>
+        <form class="card form" id="settings-form" autocomplete="off" onsubmit="return false"></form>
+        <div class="card form">
+          <label class="switch-row"><span>Meta personalizada</span><input type="checkbox" id="toggle-custom"><i class="switch"></i></label>
+          <div class="field" id="custom-goal-field" hidden>
+            <label for="custom-goal">Meta diária (ml)</label>
+            <input type="number" inputmode="numeric" id="custom-goal" min="500" max="8000" step="50">
+          </div>
+          <div class="field">
+            <label for="interval">Frequência dos lembretes</label>
+            <select id="interval">
+              <option value="auto">Automática (≈ 300 ml por vez)</option>
+              <option value="45">A cada 45 min</option>
+              <option value="60">A cada 1 hora</option>
+              <option value="90">A cada 1h30</option>
+              <option value="120">A cada 2 horas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tamanhos dos copos (ml)</label>
+            <div class="cups-edit" id="cups-edit"></div>
+          </div>
+          <label class="switch-row"><span>Som de gota ao registrar</span><input type="checkbox" id="toggle-sound"><i class="switch"></i></label>
+        </div>
+        <div class="card form">
+          <button class="btn ghost" id="btn-export">Exportar meus dados</button>
+          <label class="btn ghost file-btn">Importar dados<input type="file" accept="application/json" id="input-import" hidden></label>
+          <button class="btn danger ghost" id="btn-reset">Apagar tudo e recomeçar</button>
+        </div>
+        <p class="foot">Hidrata · as recomendações são estimativas gerais e não substituem orientação médica. Se você tem problemas renais ou cardíacos, consulte seu médico sobre a ingestão de líquidos.</p>
+      </section>
+    </main>
+
+    <nav class="tabbar" id="tabbar">
+      <button class="tab active" data-tab="hoje"><svg viewBox="0 0 24 24"><path d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Hoje</span></button>
+      <button class="tab" data-tab="agenda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Agenda</span></button>
+      <button class="tab" data-tab="historico"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Histórico</span></button>
+      <button class="tab" data-tab="ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Ajustes</span></button>
+    </nav>
+  </div>
+
+  <!-- ONBOARDING -->
+  <div class="onboarding" id="onboarding" hidden>
+    <div class="ob-progress"><i id="ob-bar"></i></div>
+    <div class="ob-steps" id="ob-steps"></div>
+    <div class="ob-actions">
+      <button class="btn ghost" id="ob-back">Voltar</button>
+      <button class="btn" id="ob-next">Continuar</button>
+    </div>
+  </div>
+
+  <!-- SHEET: quantidade personalizada -->
+  <div class="sheet-backdrop" id="sheet" hidden>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <h3>Quanto você bebeu?</h3>
+      <div class="sheet-amount"><span id="sheet-value">300</span> ml</div>
+      <input type="range" id="sheet-range" min="50" max="1000" step="10" value="300">
+      <div class="chips" id="sheet-chips"></div>
+      <div class="row">
+        <button class="btn ghost" id="sheet-cancel">Cancelar</button>
+        <button class="btn" id="sheet-ok">Registrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <div class="bubbles" id="bubbles"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
